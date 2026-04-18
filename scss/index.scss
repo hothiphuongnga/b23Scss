@@ -1,0 +1,129 @@
+@import "theme/reset";
+@import "theme/variable";
+@import "theme/mixin";
+@import "theme/component";
+
+
+
+
+
+// header
+
+header {
+    background-color: $bg-light;
+    box-shadow: 0 2px 4px #e2ebfc;
+    position: relative;
+    z-index: 10;
+
+    .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 80px;
+
+
+        a.logo {
+            font-size: $text-2xl;
+            font-weight: $fw-bold;
+            color: $text-primary;
+            text-decoration: none;
+
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            justify-content: space-between;
+
+            i {
+                display: none;
+            }
+
+            a {
+                text-decoration: none;
+                color: $text-dark;
+                position: relative;
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    // transform: translateX(-50%,-50%);
+                    bottom: -5px;
+                    width: 0;
+                    height: 2px;
+                    background-color: $text-primary;
+                    transition: all;
+                }
+
+                &:hover {
+                    transition: all 0.3s ease;
+                    color: $text-primary;
+
+                    &::after {
+                        width: 100%;
+                        transition: all 0.3s ease;
+                    }
+                }
+
+            }
+            a.active{
+                color: $text-primary;
+
+                &::after {
+                    width: 100%;
+                    transition: all 0.3s ease;
+                }
+            }
+        }
+    }
+}
+
+section.poster{
+    // padding: 200px 0;
+    background-image: url("./../image/product-header-bg.jpg");
+    background-position: center;
+    background-size: cover;
+
+    .container{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+                height: 600px;
+
+        .phone-infor{
+            h1{
+                @include styleText($text-primary, $text-5xl, $fw-bold);
+                // font-size: $text-5xl;
+                // color: $text-primary;
+                // font-weight: $fw-bold;
+
+            }
+            h2{
+                @include styleText($text-dark, $text-3xl, $fw-semibold);
+                // font-size: $text-2xl;
+                // color: $text-dark;
+                // font-weight: $fw-semibold;
+            }
+            p{
+                @include styleText($text-secondary, $text-base, $fw-lighter);
+                // font-size: $text-base;
+                // color: $text-secondary;
+                // font-weight: $fw-lighter;
+
+            }
+            .btn-info{
+                @include styleBtn($bg-light, $text-primary, $text-primary, $bg-primary, $text-white);
+
+            }
+            .btn-shop{
+                @include styleBtn($bg-primary, $text-white, $bg-primary, $bg-light, $text-primary);
+
+            }
+        }
+        img{
+            height: 400px;
+        }
+    }
+
+}

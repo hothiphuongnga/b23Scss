@@ -20,6 +20,28 @@ $secondary-color: #fff;
 }
 
 
+$breakpoint:(
+    "mobile": 576px,
+    "tablet": 768px,
+    "desktop": 992px
+);
+
+@mixin responsive($device){
+    @media (max-width: map-get($breakpoint, $device)) {
+        @content;
+    }
+}
+
+
+.box{
+    width: 100%;
+    @include responsive("mobile"){
+        width: 50%;
+    }
+}
+
+
+
 // nesting 
 // css lồng giống như html
 .header {
