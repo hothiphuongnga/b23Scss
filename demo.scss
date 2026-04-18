@@ -1,0 +1,70 @@
+// variables
+$primary-color: #888;
+$secondary-color: #fff;
+
+
+// mixin - giống như function nhưng nó trả về 1 đoạn css chứ không phải 1 giá trị
+@mixin styleBtn {
+    background-color: $primary-color;
+    color: $secondary-color;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+} 
+
+// mixin có thể nhận tham số
+@mixin styleP ($color){
+    color: $color;
+    text-align: center;
+    padding: 20px;
+}
+
+
+// nesting 
+// css lồng giống như html
+.header {
+    background-color: $primary-color;
+
+    h1 {
+        color: $secondary-color;
+        text-align: center;
+        padding: 20px;
+        &:hover{
+            color: red;
+        }
+        // & chính là thằng cha phía trên 
+    }
+    p{
+        color: $secondary-color;
+        text-align: center;
+        padding: 20px;
+
+    }
+
+
+}
+
+
+.btn{
+    @include styleBtn;
+}
+
+.pColor{
+    @include styleP(red)
+    // color: red;
+    // text-align: center;
+    // padding: 20px;
+}
+
+// .header h1 {
+//     color: #fff;
+//     text-align: center;
+//     padding: 20px;
+// }
+
+.cancel {
+    @extend .btn;
+    background-color: red;
+}
+
+
