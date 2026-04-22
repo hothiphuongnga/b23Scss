@@ -1,13 +1,15 @@
 // mau nen
-$bg-primary:#2a73dd;
-$bg-white:#fff;
-$bg-dark:#000;
-$bg-light:#f5f9fe;
+$bg-primary: #2a73dd;
+$bg-white: #fff;
+$bg-dark: #353536;
+$bg-dark-dam: #121212;
+$bg-light: #f5f9fe;
+$bg-shadow-light: #e2ebfc;
 
 // mau chu
-$text-primary:#2a73dd;
-$text-white:#fff;
-$text-dark:#000;
+$text-primary: #2a73dd;
+$text-white: #fff;
+$text-dark: #000;
 $text-secondary: #656774;
 $text-warning: #f9d412;
 
@@ -26,6 +28,55 @@ $text-5xl: 50px;
 $fw-normal: normal;
 $fw-bold: bold;
 $fw-semibold: 400;
-$fw-lighter:lighter;
+$fw-lighter: lighter;
 
 
+$breakpoint:(
+    "mobile": 576px,
+    "tablet": 768px,
+    "desktop": 992px
+);
+@mixin responsive($device){
+    @media (max-width: map-get($breakpoint, $device)) {
+        @content;
+    }
+}
+
+
+
+//  tạo biế css vì css nó hỗ trợ ở trình duyệt, còn scss nó hỗ trợ ở trình biên dịch, scss sẽ biên dịch thành css để trình duyệt hiểu được
+//  màu mặc định cho theme sáng
+:root {
+    --color-bg-primary: #{$bg-light};
+    --color-bg-primary-sang: #{$bg-light};
+    --color-text-primary: #{$text-primary};
+    --color-text: #{$text-dark};
+    --color-text-main: #{$text-dark};
+
+    --color-shadow-light: #{$bg-shadow-light};
+    --color-shadow-dark: #{$bg-light};
+
+
+
+    --img-bg-carousel: url('./../../image/product-header-bg.jpg');
+
+}
+
+body.dark {
+    --color-bg-primary: #{$bg-dark-dam};
+    --color-bg-primary-sang: #{$bg-dark};
+    --color-text-primary: #{$text-white};
+    --color-text-main: #{$text-white};
+    --color-shadow-light: #{$bg-dark};
+    --color-shadow-dark: #{$text-secondary};
+        --color-text: #{$text-primary};
+
+
+
+
+
+
+    --img-bg-carousel: url('./../../image/product-header-bg-dark.jpg');
+
+
+}
